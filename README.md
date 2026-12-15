@@ -1,23 +1,19 @@
-# Cisco routing and access control in Packet Tracer
+# Cisco Packet Tracer · Verifying an access rule
 
-Cisco Packet Tracer · [Portfolio](https://duncan.coastalritechhelp.com/#cisco-network) · [Duncan Berghorn](https://www.linkedin.com/in/duncanberghorn/)
+Six internal PCs could reach the home office. An outside ping timed out. I wanted to know whether the router had blocked that packet or whether the route was broken.
 
-All six internal PCs reached the home office. The outside ping timed out. How could I tell whether the access rule worked?
+![Packet Tracer topology with the six internal hosts and the home office](topology.png)
 
-## Setup
+## How I narrowed it down
 
-I configured VLANs, trunks and EtherChannel for local traffic, then used OSPF and a GRE tunnel to connect sites. I checked return traffic before testing the outside path.
+I used VLANs, trunks and EtherChannel on the local network, with OSPF and a GRE tunnel between sites. I checked the return path before looking at the access rule on the Merida router.
 
-## What I checked
+| Observation | What I could conclude |
+| --- | --- |
+| All six internal hosts reached the home office | The tested internal paths worked. |
+| The outside ping timed out | There was no reply. Routing and filtering were both possible explanations. |
+| The same deny counter went from 1 to 2 after one more ping | The rule matched another packet during the test. That supported filtering as the explanation. |
 
-I recorded the deny counter on the Merida router, sent one more outside ping and checked the same rule again. The count rose from 1 to 2.
+On a busy router, other traffic could increment the same counter. I’d repeat the test in a controlled window and match the source, destination and protocol before attributing a change to one packet.
 
-![Packet Tracer lab with six internal hosts and the home office PC](topology.png)
-
-## What I learned
-
-A timeout can also mean a missing route. The counter gave me an independent check for this specific test.
-
-This was a learning lab with AI assistance during setup and testing. The results describe my own lab. Device and account details have been omitted where appropriate.
-
-[Review the checks](verification.md)
+[Lab verification notes](verification.md) · [Portfolio case study](https://duncan.coastalritechhelp.com/#cisco-network)
